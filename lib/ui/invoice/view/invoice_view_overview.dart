@@ -503,6 +503,10 @@ class InvoiceOverview extends StatelessWidget {
           invoice.customSurcharge4));
     }
 
+    if ((invoice.stampDuty ?? 0) > 0) {
+      widgets.add(surchargeRow(localization.stampDuty, invoice.stampDuty!));
+    }
+
     if (!invoice.isQuote)
       widgets.add(surchargeRow(localization.paidToDate, invoice.paidToDate));
 

@@ -1151,6 +1151,27 @@ class InvoiceEditDesktopState extends State<InvoiceEditDesktop>
                                     isAfterTaxes: true,
                                     onSavePressed: _onSavePressed,
                                   ),
+                                if ((invoice.stampDuty ?? 0) > 0)
+                                  TextFormField(
+                                    enabled: false,
+                                    style: TextStyle(color: state.greyColor),
+                                    decoration: InputDecoration(
+                                      labelText: localization.stampDuty,
+                                    ),
+                                    textAlign: TextAlign.end,
+                                    key: ValueKey(
+                                        '__invoice_stamp_duty_${invoice.stampDuty}_${invoice.clientId}__'),
+                                    initialValue: formatNumber(
+                                      invoice.stampDuty ?? 0,
+                                      context,
+                                      clientId: invoice.isPurchaseOrder
+                                          ? null
+                                          : invoice.clientId,
+                                      vendorId: invoice.isPurchaseOrder
+                                          ? invoice.vendorId
+                                          : null,
+                                    ),
+                                  ),
                                 TextFormField(
                                   enabled: false,
                                   style: TextStyle(color: state.greyColor),

@@ -464,6 +464,9 @@ abstract class InvoiceEntity extends Object
   @BuiltValueField(wireName: 'total_taxes')
   double get taxAmount;
 
+  @BuiltValueField(wireName: 'stamp_duty')
+  double? get stampDuty;
+
   @BuiltValueField(wireName: 'partial_due_date')
   String get partialDueDate;
 

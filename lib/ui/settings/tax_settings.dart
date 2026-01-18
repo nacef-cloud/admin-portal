@@ -163,6 +163,40 @@ class _TaxSettingsState extends State<TaxSettings> {
               onPressed: () => viewModel.onConfigureRatesPressed(context),
             ),
           ),
+          if (!state.settingsUIState.isFiltered)
+            FormCard(
+              children: <Widget>[
+                BoolDropdownButton(
+                  iconData: MdiIcons.receipt,
+                  label: localization.enableStampDuty,
+                  value: settings.enableStampDuty,
+                  onChanged: (value) => viewModel.onSettingsChanged(
+                      settings.rebuild((b) => b..enableStampDuty = value)),
+                  helpLabel: localization.stampDutyHelp,
+                ),
+                if (settings.enableStampDuty == true) ...[
+                  DecoratedFormField(
+                    label: localization.stampDutyAmount,
+                    keyboardType: TextInputType.numberWithOptions(decimal: true),
+                    initialValue: formatNumber(
+                        settings.stampDutyAmount ?? 1.0, context,
+                        formatNumberType: FormatNumberType.inputAmount),
+                    onChanged: (value) => viewModel.onSettingsChanged(settings
+                        .rebuild((b) => b..stampDutyAmount = parseDouble(value))),
+                  ),
+                  DecoratedFormField(
+                    label: localization.stampDutyThreshold,
+                    keyboardType: TextInputType.numberWithOptions(decimal: true),
+                    initialValue: formatNumber(
+                        settings.stampDutyThreshold ?? 1.0, context,
+                        formatNumberType: FormatNumberType.inputAmount),
+                    onChanged: (value) =>
+                        viewModel.onSettingsChanged(settings.rebuild(
+                            (b) => b..stampDutyThreshold = parseDouble(value))),
+                  ),
+                ],
+              ],
+            ),
           if (state.isProPlan && !state.settingsUIState.isFiltered)
             FormCard(
               isLast: true,
