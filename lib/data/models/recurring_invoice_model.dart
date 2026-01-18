@@ -21,6 +21,7 @@ class RecurringInvoiceFields {
   static const String customValue3 = 'custom3';
   static const String customValue4 = 'custom4';
   static const String taxAmount = 'tax_amount';
+  static const String stampDuty = 'stamp_duty';
   static const String reminder1Sent = 'reminder1_sent';
   static const String reminder2Sent = 'reminder2_sent';
   static const String reminder3Sent = 'reminder3_sent';

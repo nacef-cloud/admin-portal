@@ -305,6 +305,13 @@ class _$InvoiceEntitySerializer implements StructuredSerializer<InvoiceEntity> {
         ..add(serializers.serialize(value,
             specifiedType: const FullType(String)));
     }
+    value = object.stampDuty;
+    if (value != null) {
+      result
+        ..add('stamp_duty')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(double)));
+    }
     value = object.autoBill;
     if (value != null) {
       result
@@ -564,6 +571,10 @@ class _$InvoiceEntitySerializer implements StructuredSerializer<InvoiceEntity> {
         case 'total_taxes':
           result.taxAmount = serializers.deserialize(value,
               specifiedType: const FullType(double))! as double;
+          break;
+        case 'stamp_duty':
+          result.stampDuty = serializers.deserialize(value,
+              specifiedType: const FullType(double)) as double?;
           break;
         case 'partial_due_date':
           result.partialDueDate = serializers.deserialize(value,
@@ -1519,6 +1530,8 @@ class _$InvoiceEntity extends InvoiceEntity {
   @override
   final double taxAmount;
   @override
+  final double? stampDuty;
+  @override
   final String partialDueDate;
   @override
   final String? autoBill;
@@ -1647,6 +1660,7 @@ class _$InvoiceEntity extends InvoiceEntity {
       required this.isAmountDiscount,
       required this.partial,
       required this.taxAmount,
+      this.stampDuty,
       required this.partialDueDate,
       this.autoBill,
       required this.customValue1,
@@ -1736,6 +1750,7 @@ class _$InvoiceEntity extends InvoiceEntity {
         isAmountDiscount == other.isAmountDiscount &&
         partial == other.partial &&
         taxAmount == other.taxAmount &&
+        stampDuty == other.stampDuty &&
         partialDueDate == other.partialDueDate &&
         autoBill == other.autoBill &&
         customValue1 == other.customValue1 &&
@@ -1818,6 +1833,7 @@ class _$InvoiceEntity extends InvoiceEntity {
     _$hash = $jc(_$hash, isAmountDiscount.hashCode);
     _$hash = $jc(_$hash, partial.hashCode);
     _$hash = $jc(_$hash, taxAmount.hashCode);
+    _$hash = $jc(_$hash, stampDuty.hashCode);
     _$hash = $jc(_$hash, partialDueDate.hashCode);
     _$hash = $jc(_$hash, autoBill.hashCode);
     _$hash = $jc(_$hash, customValue1.hashCode);
@@ -1900,6 +1916,7 @@ class _$InvoiceEntity extends InvoiceEntity {
           ..add('isAmountDiscount', isAmountDiscount)
           ..add('partial', partial)
           ..add('taxAmount', taxAmount)
+          ..add('stampDuty', stampDuty)
           ..add('partialDueDate', partialDueDate)
           ..add('autoBill', autoBill)
           ..add('customValue1', customValue1)
@@ -2078,6 +2095,10 @@ class InvoiceEntityBuilder
   double? _taxAmount;
   double? get taxAmount => _$this._taxAmount;
   set taxAmount(double? taxAmount) => _$this._taxAmount = taxAmount;
+
+  double? _stampDuty;
+  double? get stampDuty => _$this._stampDuty;
+  set stampDuty(double? stampDuty) => _$this._stampDuty = stampDuty;
 
   String? _partialDueDate;
   String? get partialDueDate => _$this._partialDueDate;
@@ -2331,6 +2352,7 @@ class InvoiceEntityBuilder
       _isAmountDiscount = $v.isAmountDiscount;
       _partial = $v.partial;
       _taxAmount = $v.taxAmount;
+      _stampDuty = $v.stampDuty;
       _partialDueDate = $v.partialDueDate;
       _autoBill = $v.autoBill;
       _customValue1 = $v.customValue1;
@@ -2460,6 +2482,7 @@ class InvoiceEntityBuilder
                 partial, r'InvoiceEntity', 'partial'),
             taxAmount: BuiltValueNullFieldError.checkNotNull(
                 taxAmount, r'InvoiceEntity', 'taxAmount'),
+            stampDuty: stampDuty,
             partialDueDate: BuiltValueNullFieldError.checkNotNull(
                 partialDueDate, r'InvoiceEntity', 'partialDueDate'),
             autoBill: autoBill,

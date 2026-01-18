@@ -427,6 +427,15 @@ abstract class SettingsEntity
   @BuiltValueField(wireName: 'tax_rate3')
   double? get defaultTaxRate3;
 
+  @BuiltValueField(wireName: 'enable_stamp_duty')
+  bool? get enableStampDuty;
+
+  @BuiltValueField(wireName: 'stamp_duty_amount')
+  double? get stampDutyAmount;
+
+  @BuiltValueField(wireName: 'stamp_duty_threshold')
+  double? get stampDutyThreshold;
+
   @BuiltValueField(wireName: 'payment_type_id')
   String? get defaultPaymentTypeId;
 

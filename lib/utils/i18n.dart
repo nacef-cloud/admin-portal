@@ -1864,6 +1864,12 @@ mixin LocalizationsProvider on LocaleCodeAware {
       'inclusive_taxes': 'Inclusive Taxes',
       'invoice_tax_rates': 'Invoice Tax Rates',
       'item_tax_rates': 'Item Tax Rates',
+      'stamp_duty': 'Stamp Duty',
+      'enable_stamp_duty': 'Enable Stamp Duty',
+      'stamp_duty_amount': 'Stamp Duty Amount',
+      'stamp_duty_threshold': 'Stamp Duty Threshold',
+      'stamp_duty_help':
+          'Apply a fixed stamp duty fee when invoice total exceeds threshold',
       'no_client_selected': 'No client selected',
       'configure_rates': 'Configure Rates',
       'configure_gateways': 'Configure Gateways',
@@ -34669,6 +34675,12 @@ mixin LocalizationsProvider on LocaleCodeAware {
       'inclusive_taxes': 'Taxes incluses',
       'invoice_tax_rates': 'Taux de taxe de la facture',
       'item_tax_rates': 'Taux de taxe de la position',
+      'stamp_duty': 'Timbre Fiscal',
+      'enable_stamp_duty': 'Activer le Timbre Fiscal',
+      'stamp_duty_amount': 'Montant du Timbre Fiscal',
+      'stamp_duty_threshold': 'Seuil du Timbre Fiscal',
+      'stamp_duty_help':
+          'Appliquer un droit de timbre fixe lorsque le total de la facture dépasse le seuil',
       'no_client_selected': 'Veuillez sélectionner un client',
       'configure_rates': 'Configurer les taux',
       'configure_gateways': 'Configurer les passerelles',
@@ -117300,6 +117312,19 @@ mixin LocalizationsProvider on LocaleCodeAware {
       _localizedValues[localeCode]!['invoice_tax_rates']!;
 
   String get itemTaxRates => _localizedValues[localeCode]!['item_tax_rates']!;
+
+  String get stampDuty => _localizedValues[localeCode]!['stamp_duty']!;
+
+  String get enableStampDuty =>
+      _localizedValues[localeCode]!['enable_stamp_duty']!;
+
+  String get stampDutyAmount =>
+      _localizedValues[localeCode]!['stamp_duty_amount']!;
+
+  String get stampDutyThreshold =>
+      _localizedValues[localeCode]!['stamp_duty_threshold']!;
+
+  String get stampDutyHelp => _localizedValues[localeCode]!['stamp_duty_help']!;
 
   String get user => _localizedValues[localeCode]!['user']!;
 

@@ -636,6 +636,27 @@ class _$SettingsEntitySerializer
         ..add(serializers.serialize(value,
             specifiedType: const FullType(double)));
     }
+    value = object.enableStampDuty;
+    if (value != null) {
+      result
+        ..add('enable_stamp_duty')
+        ..add(
+            serializers.serialize(value, specifiedType: const FullType(bool)));
+    }
+    value = object.stampDutyAmount;
+    if (value != null) {
+      result
+        ..add('stamp_duty_amount')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(double)));
+    }
+    value = object.stampDutyThreshold;
+    if (value != null) {
+      result
+        ..add('stamp_duty_threshold')
+        ..add(serializers.serialize(value,
+            specifiedType: const FullType(double)));
+    }
     value = object.defaultPaymentTypeId;
     if (value != null) {
       result
@@ -2125,6 +2146,18 @@ class _$SettingsEntitySerializer
           result.defaultTaxRate3 = serializers.deserialize(value,
               specifiedType: const FullType(double)) as double?;
           break;
+        case 'enable_stamp_duty':
+          result.enableStampDuty = serializers.deserialize(value,
+              specifiedType: const FullType(bool)) as bool?;
+          break;
+        case 'stamp_duty_amount':
+          result.stampDutyAmount = serializers.deserialize(value,
+              specifiedType: const FullType(double)) as double?;
+          break;
+        case 'stamp_duty_threshold':
+          result.stampDutyThreshold = serializers.deserialize(value,
+              specifiedType: const FullType(double)) as double?;
+          break;
         case 'payment_type_id':
           result.defaultPaymentTypeId = serializers.deserialize(value,
               specifiedType: const FullType(String)) as String?;
@@ -3027,6 +3060,12 @@ class _$SettingsEntity extends SettingsEntity {
   @override
   final double? defaultTaxRate3;
   @override
+  final bool? enableStampDuty;
+  @override
+  final double? stampDutyAmount;
+  @override
+  final double? stampDutyThreshold;
+  @override
   final String? defaultPaymentTypeId;
   @override
   final BuiltMap<String, BuiltList<String>>? pdfVariables;
@@ -3440,6 +3479,9 @@ class _$SettingsEntity extends SettingsEntity {
       this.defaultTaxRate2,
       this.defaultTaxName3,
       this.defaultTaxRate3,
+      this.enableStampDuty,
+      this.stampDutyAmount,
+      this.stampDutyThreshold,
       this.defaultPaymentTypeId,
       this.pdfVariables,
       this.emailSignature,
@@ -3701,6 +3743,9 @@ class _$SettingsEntity extends SettingsEntity {
         defaultTaxRate2 == other.defaultTaxRate2 &&
         defaultTaxName3 == other.defaultTaxName3 &&
         defaultTaxRate3 == other.defaultTaxRate3 &&
+        enableStampDuty == other.enableStampDuty &&
+        stampDutyAmount == other.stampDutyAmount &&
+        stampDutyThreshold == other.stampDutyThreshold &&
         defaultPaymentTypeId == other.defaultPaymentTypeId &&
         pdfVariables == other.pdfVariables &&
         emailSignature == other.emailSignature &&
@@ -3963,6 +4008,9 @@ class _$SettingsEntity extends SettingsEntity {
     _$hash = $jc(_$hash, defaultTaxRate2.hashCode);
     _$hash = $jc(_$hash, defaultTaxName3.hashCode);
     _$hash = $jc(_$hash, defaultTaxRate3.hashCode);
+    _$hash = $jc(_$hash, enableStampDuty.hashCode);
+    _$hash = $jc(_$hash, stampDutyAmount.hashCode);
+    _$hash = $jc(_$hash, stampDutyThreshold.hashCode);
     _$hash = $jc(_$hash, defaultPaymentTypeId.hashCode);
     _$hash = $jc(_$hash, pdfVariables.hashCode);
     _$hash = $jc(_$hash, emailSignature.hashCode);
@@ -4219,6 +4267,9 @@ class _$SettingsEntity extends SettingsEntity {
           ..add('defaultTaxRate2', defaultTaxRate2)
           ..add('defaultTaxName3', defaultTaxName3)
           ..add('defaultTaxRate3', defaultTaxRate3)
+          ..add('enableStampDuty', enableStampDuty)
+          ..add('stampDutyAmount', stampDutyAmount)
+          ..add('stampDutyThreshold', stampDutyThreshold)
           ..add('defaultPaymentTypeId', defaultPaymentTypeId)
           ..add('pdfVariables', pdfVariables)
           ..add('emailSignature', emailSignature)
@@ -4833,6 +4884,21 @@ class SettingsEntityBuilder
   double? get defaultTaxRate3 => _$this._defaultTaxRate3;
   set defaultTaxRate3(double? defaultTaxRate3) =>
       _$this._defaultTaxRate3 = defaultTaxRate3;
+
+  bool? _enableStampDuty;
+  bool? get enableStampDuty => _$this._enableStampDuty;
+  set enableStampDuty(bool? enableStampDuty) =>
+      _$this._enableStampDuty = enableStampDuty;
+
+  double? _stampDutyAmount;
+  double? get stampDutyAmount => _$this._stampDutyAmount;
+  set stampDutyAmount(double? stampDutyAmount) =>
+      _$this._stampDutyAmount = stampDutyAmount;
+
+  double? _stampDutyThreshold;
+  double? get stampDutyThreshold => _$this._stampDutyThreshold;
+  set stampDutyThreshold(double? stampDutyThreshold) =>
+      _$this._stampDutyThreshold = stampDutyThreshold;
 
   String? _defaultPaymentTypeId;
   String? get defaultPaymentTypeId => _$this._defaultPaymentTypeId;
@@ -5714,6 +5780,9 @@ class SettingsEntityBuilder
       _defaultTaxRate2 = $v.defaultTaxRate2;
       _defaultTaxName3 = $v.defaultTaxName3;
       _defaultTaxRate3 = $v.defaultTaxRate3;
+      _enableStampDuty = $v.enableStampDuty;
+      _stampDutyAmount = $v.stampDutyAmount;
+      _stampDutyThreshold = $v.stampDutyThreshold;
       _defaultPaymentTypeId = $v.defaultPaymentTypeId;
       _pdfVariables = $v.pdfVariables?.toBuilder();
       _emailSignature = $v.emailSignature;
@@ -5986,6 +6055,9 @@ class SettingsEntityBuilder
             defaultTaxRate2: defaultTaxRate2,
             defaultTaxName3: defaultTaxName3,
             defaultTaxRate3: defaultTaxRate3,
+            enableStampDuty: enableStampDuty,
+            stampDutyAmount: stampDutyAmount,
+            stampDutyThreshold: stampDutyThreshold,
             defaultPaymentTypeId: defaultPaymentTypeId,
             pdfVariables: _pdfVariables?.build(),
             emailSignature: emailSignature,
